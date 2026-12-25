@@ -1,9 +1,13 @@
 package ru.yandex.practicum;
 
+import ru.yandex.practicum.exception.WordNotFoundException;
+
 import java.io.PrintWriter;
 import java.util.*;
 
 public class WordleGame {
+
+    private static final int MAX_STEPS = 6;
 
     private final String answer;
     private final WordleDictionary dictionary;
@@ -23,7 +27,7 @@ public class WordleGame {
         this.dictionary = dictionary;
         this.log = log;
         this.random = new Random();
-        this.steps = 6;
+        this.steps = MAX_STEPS;
         this.answer = dictionary.getWord(this.random.nextInt(dictionary.size()));
         log.println("Загадано слово: " + this.answer);
     }
@@ -34,7 +38,7 @@ public class WordleGame {
         this.dictionary = dictionary;
         this.log = log;
         this.random = new Random();
-        this.steps = 6;
+        this.steps = MAX_STEPS;
         log.println("Загадано слово: " + this.answer);
     }
 
@@ -143,6 +147,12 @@ public class WordleGame {
         }
         log.println("Подсказка: " + hint);
         return hint;
+    }
+
+    public void validateWord(String word) throws WordNotFoundException {
+        if (!dictionary.containsWord(word)) {
+            throw new WordNotFoundException("Слово " + word + " в словаре не найдено");
+        }
     }
 
     private List<String> createBestCandidates(List<String> candidates) {

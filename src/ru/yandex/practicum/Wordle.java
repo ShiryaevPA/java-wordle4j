@@ -5,12 +5,16 @@ import ru.yandex.practicum.exception.WordNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Wordle {
 
+    //ааа, вот для чего нужны ревьюеры, я в начале обещал себе не оставлять никогда магических чисел
+    private static final int WORD_LENGTH = 5;
+
     public static void main(String[] args) {
-        try (PrintWriter log = new PrintWriter(new FileWriter("game.log"), true)) {
+        try (PrintWriter log = new PrintWriter(new FileWriter("game.log", StandardCharsets.UTF_8), true)) {
             log.println("Запуск игры");
 
             WordleDictionaryLoader loader = new WordleDictionaryLoader(log);
@@ -37,7 +41,7 @@ public class Wordle {
                     continue;
                 }
 
-                if (input.length() != 5) {
+                if (input.length() != WORD_LENGTH) {
                     System.out.println("Слово должно содержать ровно 5 букв.");
                     continue;
                 }
@@ -60,9 +64,7 @@ public class Wordle {
                 String normWord = input.toLowerCase().replace('ё', 'е');
 
                 try {
-                    if (!dictionary.containsWord(normWord)) {
-                        throw new WordNotFoundException("Слово не найдено в словаре: " + normWord);
-                    }
+                    game.validateWord(normWord);
                 } catch (WordNotFoundException e) {
                     System.out.println(e.getMessage());
                     log.println(e.getMessage());
